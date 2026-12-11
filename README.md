@@ -12,13 +12,25 @@ The [example workflows](skills/creative-poster-director/references/example-workf
 
 ## Install
 
-Clone the repository into a directory outside your target project's skill folder. For a private repository, use Git credentials with read access.
+### GitHub CLI
+
+Use a GitHub CLI version that includes `gh skill`. Sign in with a GitHub account that has read access to this repository.
+
+```sh
+gh skill install ckyong826/creative-poster-director creative-poster-director --agent codex --scope user
+```
+
+For Claude Code, use `--agent claude-code`. To install for a single project, run the command inside that project's Git repository and use `--scope project`. [GitHub CLI skill installation](https://cli.github.com/manual/gh_skill_install)
+
+### Manual install
+
+Clone the repository into a directory outside your target project's skill folder. If the repository is private, use Git credentials with read access.
 
 ```sh
 git clone https://github.com/ckyong826/creative-poster-director.git
 ```
 
-Copy the whole `skills/creative-poster-director` directory from the checkout to one of the locations below. Keep the directory name and its `references` subdirectory together, with `SKILL.md` directly inside `creative-poster-director`. Copy the repository's `LICENSE` into the installed folder to retain the license notice.
+Copy the whole `skills/creative-poster-director` directory from the checkout to one of the locations below. Keep the directory name and its `references` subdirectory together, with `SKILL.md` and `LICENSE` directly inside `creative-poster-director`.
 
 | Agent | Project install | Personal install | Invoke in chat |
 | --- | --- | --- | --- |
@@ -32,8 +44,6 @@ $skillFolder = 'C:\path\to\project\.agents\skills'
 New-Item -ItemType Directory -Path $skillFolder -Force | Out-Null
 Copy-Item -LiteralPath '.\creative-poster-director\skills\creative-poster-director' `
   -Destination $skillFolder -Recurse
-Copy-Item -LiteralPath '.\creative-poster-director\LICENSE' `
-  -Destination (Join-Path $skillFolder 'creative-poster-director')
 ```
 
 Start the agent in the target project. If the skill is missing from the selector or command list, confirm that the copied folder contains `SKILL.md` and restart the session. For another [Agent Skills-compatible client](https://agentskills.io/specification), use its documented directory and invocation method. [Codex skill locations](https://learn.chatgpt.com/docs/build-skills) · [Claude Code skill locations](https://code.claude.com/docs/en/skills#choose-where-skills-load)
