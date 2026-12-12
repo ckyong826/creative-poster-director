@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+source_dir="$(dirname "$0")/creative-poster-director"
+parent="${HOME:?}/@AGENT_DIR@/skills"
+target="$parent/creative-poster-director"
+if [ -e "$target" ] || [ -L "$target" ]; then
+    printf 'Existing installation left in place at %s\n' "$target"
+    exit 0
+fi
+if [ ! -f "$source_dir/SKILL.md" ]; then
+    echo 'Extract the entire ZIP before opening this installer.' >&2
+    exit 1
+fi
+mkdir -p "$parent"
+staging=$(mktemp -d "$parent/.poster-XXXXXXXX")
+trap 'rm -rf "$staging"' EXIT
+cp -R "$source_dir" "$staging/"
+mv -n "$staging/creative-poster-director" "$parent/"
+echo 'Installed Creative Poster Director. Start a new @AGENT_NAME@ session.'

@@ -1,0 +1,19 @@
+@echo off
+setlocal
+set "SKILL_SOURCE=%~dp0creative-poster-director"
+set "SKILL_PARENT=%USERPROFILE%\@AGENT_DIR@\skills"
+powershell.exe -NoProfile -Command ^
+  "$ErrorActionPreference = 'Stop';" ^
+  "$target = Join-Path $env:SKILL_PARENT 'creative-poster-director';" ^
+  "if (Test-Path -LiteralPath $target) { Write-Host 'Existing installation left in place at' $target; exit 0 };" ^
+  "if (!(Test-Path -LiteralPath (Join-Path $env:SKILL_SOURCE 'SKILL.md'))) { throw 'Extract the entire ZIP before opening this installer.' };" ^
+  "[void][IO.Directory]::CreateDirectory($env:SKILL_PARENT);" ^
+  "$staging = Join-Path $env:SKILL_PARENT ([IO.Path]::GetRandomFileName());" ^
+  "try {" ^
+  "  Copy-Item -LiteralPath $env:SKILL_SOURCE -Destination $staging -Recurse;" ^
+  "  [IO.Directory]::Move($staging, $target);" ^
+  "  Write-Host 'Installed Creative Poster Director. Start a new @AGENT_NAME@ session.'" ^
+  "} finally { if (Test-Path -LiteralPath $staging) { Remove-Item -LiteralPath $staging -Recurse -Force } }"
+set "result=%errorlevel%"
+pause
+exit /b %result%
