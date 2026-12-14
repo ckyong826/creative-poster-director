@@ -53,10 +53,10 @@ A text-only agent can deliver concepts, a layout and an image prompt. To render 
 
 ## More cover examples
 
-| What happens to context? | Who decides what an AI agent sees? |
-| --- | --- |
-| [![A wooden loom weaves cobalt threads from individual tokens into fabric. An orange stitch marks the newest output.](showcase/context-loom.jpg)](https://www.linkedin.com/pulse/what-actually-happens-when-we-send-context-llm-chuah-kee-yong-efwec/) | [![A white horse wears a red harness. A map inside its head shows two paths through the mountains.](showcase/agent-map.jpg)](showcase/agent-map.jpg) |
-| **The token loom.** Crossing threads show connections among input tokens. A new orange stitch joins the fabric. [Read the article on LinkedIn ↗](https://www.linkedin.com/pulse/what-actually-happens-when-we-send-context-llm-chuah-kee-yong-efwec/) | **Cover concept.** The horse represents the model. A harness sets boundaries, and a map supplies context. The horse still chooses the path. [View the illustration](showcase/agent-map.jpg) |
+| What happens to context? | Who decides what an AI agent sees? | Beyond the Context Window |
+| --- | --- | --- |
+| [![A wooden loom weaves cobalt threads from individual tokens into fabric. An orange stitch marks the newest output.](showcase/context-loom.jpg)](https://www.linkedin.com/pulse/what-actually-happens-when-we-send-context-llm-chuah-kee-yong-efwec/) | [![A white horse wears a red harness. A map inside its head shows two paths through the mountains.](showcase/agent-map.jpg)](showcase/agent-map.jpg) | [![A swallow flies through a window carrying a single orange note from a vast library.](showcase/messenger-swallow.jpg)](showcase/messenger-swallow.jpg) |
+| **The token loom.** Crossing threads show connections among input tokens. A new orange stitch joins the fabric. [Read the article on LinkedIn ↗](https://www.linkedin.com/pulse/what-actually-happens-when-we-send-context-llm-chuah-kee-yong-efwec/) | **Cover concept.** The horse represents the model. A harness sets boundaries, and a map supplies context. The horse still chooses the path. [View the illustration](showcase/agent-map.jpg) | **The messenger swallow.** The library holds the full history. The swallow brings just the evidence the agent needs through the context window. [View the illustration](showcase/messenger-swallow.jpg) |
 
 Explore [Chuah Kee Yong’s LinkedIn articles](https://www.linkedin.com/in/chuah-kee-yong-24524b257/recent-activity/articles/) or see the [worked examples](skills/creative-poster-director/references/example-workflows.md) for an event poster and an editorial cover prompt.
 
