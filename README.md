@@ -8,7 +8,15 @@ Turn an article or event brief into a poster or cover with **Codex** or **Claude
 
 ## Install
 
-Choose your agent. For the **Windows launcher**, open the downloaded file with a recent GitHub CLI installed and signed in. For the **offline ZIP**, extract the folder and open the installer for your platform. Private downloads require repository access.
+Run in the project where you want the skill (works with Codex, Claude Code, Gemini CLI, OpenCode, Cursor, and other Agent Skills clients):
+
+```sh
+npx skills add ckyong826/creative-poster-director --skill creative-poster-director
+```
+
+For Codex use `$creative-poster-director`. For Claude Code use `/creative-poster-director`.
+
+Or choose a standalone installer for your agent. For the **Windows launcher**, open the downloaded file with a recent GitHub CLI installed and signed in. For the **offline ZIP**, extract the folder and open the installer for your platform. Private downloads require repository access.
 
 | Agent | Windows launcher | Offline ZIP | Invoke in a new chat |
 | --- | --- | --- | --- |
